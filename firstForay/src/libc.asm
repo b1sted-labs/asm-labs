@@ -3,8 +3,6 @@
 ;
 ; Вывод строки "Hello world!" в консоль с использованием системных вызовов Linux
 ; и функции printf из libc
-;
-; Код содержит смешение 32-битных (syscalls) и 64-битных (printf) инструкций
 ; ===============================================================================
 
 section .data
@@ -20,11 +18,11 @@ section .text
   
 main:
     ; syscall: write(stdout, string, length)
-    mov eax, 4
-    mov ebx, 1
-    mov ecx, syscall_msg
-    movzx edx, byte [syscall_len]
-    int 0x80
+    mov rax, 1
+    mov rdi, 1
+    mov rsi, syscall_msg
+    movzx rdx, byte [syscall_len]
+    syscall
 
     ; libc: printf(format, string, ...)
     ; ABI (System V x86-64): RDI/RSI/RDX = аргументы, RAX = кол-во XMM регистров (floating-point)
@@ -34,6 +32,6 @@ main:
     call printf
 
     ; syscall: exit(0)
-    mov eax, 1
-    mov ebx, 0
-    int 0x80
+    mov rax, 60
+    mov rdi, 0
+    syscall
