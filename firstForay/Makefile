@@ -10,8 +10,8 @@ build_libc: prepare_dirs
 	gcc -m64 -o bin/libc build/libc.o -g -ggdb -no-pie -z noexecstack
 
 build_syscalls: prepare_dirs
-	nasm -f elf64 -g src/first.asm -o build/first.o
-	ld -o bin/first build/first.o
+	nasm -f elf64 -g src/syscalls.asm -o build/syscalls.o
+	ld -o bin/syscalls build/syscalls.o
 
 clean:
 	@echo "Cleaning project..."
